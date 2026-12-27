@@ -23,7 +23,7 @@ MG.I18N.put("de", "c12", {
 "u7pdh1k30v": "Wer hat die einundzwanzig Beutel einen nach dem anderen dort hineingelegt?",
 "1v2zwla516r": "Tōto Nippō",
 "1ovf10h47yg": "Sammelband der Tokioter Lokalzeitung „Tōto Nippō“. Jedem Artikel liegt eine deutsche Übersetzung bei.",
-"10u7cg33mc3": "Suchbegriff (Person, Ort, Gegenstand)",
+"10u7cg33mc3": "Person, Ort, Gegenstand…",
 "rw1wyby4eo": "Soko-Akten",
 "q4k8eatszt": "Berichte, Gutachten, Protokolle sowie freiwillig vorgelegte Bücher und Aufzeichnungen. Im Lauf der Ermittlung kommen weitere Unterlagen hinzu.",
 "1hge5zxattk": "Noch nichts abgeheftet.",

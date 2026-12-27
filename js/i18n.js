@@ -75,9 +75,10 @@
     }
   }
   const uniq = a => a.filter((x, i) => a.indexOf(x) === i);
+  const DONE = new WeakMap(); // 번역이 들어간 칸: { 담은 것 → 열쇠들 }. localDates 가 이미 일.월로 옮긴 날짜를 다시 뒤집지 않게 (「5일」 → 05.02 → 02.05)
   function apply(obj, tr) {
     walk(obj, (h, k, v, kind) => {
-      if (kind === 'text') { const t = tr[hash(v)]; if (typeof t === 'string') h[k] = t; return; }
+      if (kind === 'text') { const t = tr[hash(v)]; if (typeof t === 'string') { h[k] = t; if (!DONE.has(h)) DONE.set(h, new Set()); DONE.get(h).add(String(k)); } return; }
       const t = tr[hash(JSON.stringify(v))];
       if (Array.isArray(t)) h[k] = uniq([...t, ...[].concat(v)]);
     });
@@ -108,7 +109,9 @@
       const v = o[k];
       if (typeof v === 'string') {
         if (HAN.test(v)) continue;
-        if (/\d[./]\s?\d/.test(v)) { const r = cellDate(v.trim()); if (r != null) { o[k] = r; continue; } }
+        const own = !(DONE.get(o) && DONE.get(o).has(k)), u = own && v.match(/^(\d+)(?:\.(\d+))?\s?(km|cm|mm|m|kg|g)$/); // 171cm · 0.62m: 띄어 쓰고, 독일어·러시아어는 소수점을 쉼표로, 러시아어는 키릴 단위로
+        if (u) { o[k] = u[1] + (u[2] ? (lang === 'en' ? '.' : ',') + u[2] : '') + '\u00a0' + (lang === 'ru' ? { km: 'км', cm: 'см', mm: 'мм', m: 'м', kg: 'кг', g: 'г' }[u[3]] : u[3]); continue; }
+        if (own && /\d[./]\s?\d/.test(v)) { const r = cellDate(v.trim()); if (r != null) { o[k] = r; continue; } }
         // 번역에 들지 않는 표 칸의 「2330」·13:02~13:35 도 그 언어의 따옴표와 줄표로
         const q = QUOTE[lang], w = v.replace(/「([^」]*)」/g, (m, x) => q[0] + x + q[1]).replace(/(\d)\s*~\s*(\d)/g, '$1–$2');
         if (w !== v) o[k] = w;
@@ -138,6 +141,14 @@
     if (lang === 'ko' || !packs.finale) return;
     apply({ finale: MG.finale || [], finaleWho: MG.finaleWho || {} }, packs.finale);
   }
+
+  /* 아직 이름을 못 들은 사람은 처음 누른 말 그대로 수첩과 탐문 목록에 적힌다. 문장 속에서 격이 붙은 말은 1격으로 (러시아어 「механиком」 → 「механик」).
+   * 새 사건을 옮길 때 이런 말이 생기면 여기에 더한다. */
+  const NOM = {
+    ru: { Крофта: 'Крофт', Вейна: 'Вейн', Ротмайру: 'Ротмайр', Ротмайра: 'Ротмайр', Хубмана: 'Хубман', 'прежней служанки': 'прежняя служанка', Квака: 'Квак', 'гражданина У': 'гражданин У', 'хозяина Хама': 'хозяин Хам', 'директору Муракоси': 'директор Муракоси', 'наша Фомина': 'Фомина', механиком: 'механик', '8-й геологической партии': '8-я геологическая партия', тёте: 'тётя' },
+    de: { 'früheren Magd': 'frühere Magd', 'alte Yeom': 'der alte Yeom', 'Herrn Murakoshi': 'Herr Murakoshi', '8. Geologischen Partie': '8. Geologische Partie' },
+  };
+  const nom = said => (NOM[lang] || {})[said] || said;
 
   /* ── 날짜·시각 ── */
   const WD = '일월화수목금토', p2 = n => String(n).padStart(2, '0');
@@ -240,7 +251,7 @@
 
   MG.T = T;
   MG.I18N = {
-    lang, langs: LANGS, packs, hash, walk, applyCase, applyFinale, date, ready, set,
+    lang, langs: LANGS, packs, hash, walk, applyCase, applyFinale, date, nom, ready, set,
     put(l, part, data) { if (l === lang) packs[part] = Object.assign(packs[part] || {}, data); },
   };
   if (typeof window.document !== 'undefined' && document.documentElement) early();

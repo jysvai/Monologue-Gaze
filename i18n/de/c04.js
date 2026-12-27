@@ -25,7 +25,7 @@ MG.I18N.put("de", "c04", {
 "14lkmeo88ph": "Nicht jedes zurückgelassene Stück muss durchgesehen werden. Was es überall zu kaufen gibt, beiseitelegen und zuerst verfolgen, woher das stammt, was man nicht überall bekommt.",
 "umo4wie5n7": "水尾新報 · Sammelband",
 "f7or6ae21b": "Sammelband der Lokalzeitung „Mizuo Shimpō“. Jedem Artikel liegt eine deutsche Übersetzung bei.",
-"10u7cg33mc3": "Suchbegriff (Person, Ort, Gegenstand)",
+"10u7cg33mc3": "Person, Ort, Gegenstand…",
 "2dudv9ckvgj": "Fundstücke",
 "2gerke9dvjr": "Aus den 112 Gegenständen, die am Tatort und rund um den verlassenen Geldtransportwagen sichergestellt wurden: die Stücke, die eine eigene Karteikarte bekamen.",
 "1319r9drhj6": "Spurenfotos",

@@ -26,7 +26,7 @@ MG.I18N.put("de", "c06", {
 "1hge5zxattk": "Noch nichts abgeheftet.",
 "zvkz4bqkgj": "Stadtbücher",
 "1tyinmcl279": "Hotelmeldebücher, Hafenprotokolle, Fahrzeugregister, das Anschreibebuch einer Tankstelle, Zeitungsausschnitte. Bücher, die sich die Polizei überall in der Stadt ausgeliehen hat. Gesucht wird nach Namen, Orten und Schiffsnamen.",
-"26hwsm8t8tx": "Name, Hotel, Ort, Schiffsname",
+"26hwsm8t8tx": "Name, Hotel, Ort, Schiff",
 "13chk7wylp": "Telexe",
 "24sfv9e9r3c": "Anfragen und Antworten über das Interpol-Büro in Oslo.",
 "2eij2g3ioi1": "Noch keine Anfrage verschickt.",

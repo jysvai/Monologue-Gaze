@@ -24,6 +24,9 @@
   const FOLD = { ä: 'a', ö: 'o', ü: 'u', ß: 'ss', é: 'e', è: 'e', ê: 'e', ë: 'e', à: 'a', á: 'a', â: 'a', å: 'a', æ: 'ae', ø: 'o', œ: 'oe', ç: 'c', ñ: 'n', ï: 'i', í: 'i', ì: 'i', î: 'i', ó: 'o', ò: 'o', ô: 'o', ú: 'u', ù: 'u', û: 'u', ý: 'y', ā: 'a', ē: 'e', ī: 'i', ō: 'o', ū: 'u', ё: 'е' };
   // 일본어 입력기로 친 하이픈(ー)과 여러 대시는 숫자·로마자 옆에서 하이픈으로 본다 (H－24617 = Hー24617), 히라가나는 가타카나로 (はんそゆん = ハンソユン)
   const norm = s => String(s ?? '').normalize('NFKC').toLowerCase().replace(/[‐-―−]|(?<=[0-9a-z])ー|ー(?=[0-9a-z])/g, '').replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)).replace(/[\s'"`.,!?·・()[\]{}\-_/@:;~「」『』〈〉《》“”‘’„«»]/g, '').replace(/[äöüßéèêëàáâåæøœçñïíìîóòôúùûýё]/g, c => FOLD[c]);
+  // 러시아어 격변화: 낱말마다 끝을 떼고 견준다 (Кольцовой = Кольцову = Кольцова, ложки = ложка). -ов/-ев 는 성의 일부라 떼지 않는다
+  const RUEND = /(?:ями|ами|ого|его|ому|ему|ыми|ими|ях|ах|ей|ой|ою|ею|ом|ем|ам|ям|ым|им|ых|их|ую|юю|ая|яя|ое|ее|ые|ый|ий|[аяоеуюыиьй])$/;
+  const ruStems = q => (MG.I18N.lang !== 'ru' || !/[а-яё]/i.test(q) ? [] : String(q).normalize('NFKC').toLowerCase().replace(/ё/g, 'е').split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(w => { const s = w.length > 3 ? w.replace(RUEND, '') : w; return s.length > 2 ? s : w; }));
   // **굵게** — 가린 번호(010-****-3382 · ***-**-4419)의 별표는 굵게 표시로 먹지 않게
   const BOLD = /(?<![\w*-])\*\*(?![\s*-])(.+?)(?<![\s*-])\*\*(?![\w*])/g;
   const plain = s => String(s ?? '').replace(/\[\[([^\]|]+?)(?:\|[\w-]+)?\]\]/g, '$1').replace(BOLD, '$1').replace(/~~(.+?)~~/g, '$1');
@@ -1240,7 +1243,7 @@
   const flipWords = v => { const w = String(v ?? '').trim().split(/[\s,]+/).filter(Boolean); return w.length > 1 && w.length < 4 ? w.reverse().join(' ') : null; };
   const qBare = v => String(v ?? '').replace(/\s*[(（][^()（）]*[)）]\s*$/, ''); // 「1968.12.15 (일)」 「31 007 (역 안내)」처럼 기록에 보이는 대로 옮겨 친 것
   const qHon = v => qBare(v).replace(/\s*(댁|께|씨|님|에게|한테)$/, ''); // 「개성 어머니 댁」 「서 선생께」처럼 말하듯 붙인 꼬리
-  const qFits = (vals, v) => { const L = (Array.isArray(vals) ? vals : [vals]).map(norm); return [v, qBare(v), qHon(v)].some(x => L.includes(norm(x)) || (flipWords(x) != null && L.includes(norm(flipWords(x))))); };
+  const qFits = (vals, v) => { const L = (Array.isArray(vals) ? vals : [vals]).map(norm); const rs = ruStems(v).sort().join(' '); return [v, qBare(v), qHon(v)].some(x => L.includes(norm(x)) || (flipWords(x) != null && L.includes(norm(flipWords(x))))) || (!!rs && [].concat(vals).some(x => ruStems(x).sort().join(' ') === rs)); };
   function queryHits(s, inp) {
     if (!Object.values(inp).some(v => norm(v))) return null;
     return (s.records || []).filter(r => Object.entries(r.match || {}).every(([f, vals]) => qFits(vals, inp[f]))).map(r => r.doc).filter((id, i, a) => C.docs[id] && a.indexOf(id) === i);
@@ -1651,9 +1654,10 @@
     // 수첩에 적은 단어는 일부만 쳐도 찾히고, 아직 모르는 단어는 온전히 쳐야만 찾힌다 (추적을 건너뛰지 못하게).
     // 로마자·키릴 문자로만 된 세 글자 이하 별칭(S.C., Ann)은 다른 언어에서 낱말 속에 섞여 걸리므로 통째로 쳐야 한다.
     const inside = l => l.length >= 2 && (MG.I18N.lang === 'ko' || l.length >= 4 || !/^[a-zа-яёäöüßéè]+$/.test(l)) && n.includes(l);
-    const was = asWas() || {};
+    const was = asWas() || {}, rs = ruStems(q);
     return Object.entries(C.keywords).filter(([id, k]) => {
-      const labels = [k.label, ...(k.alias || []), ...(was[id] ? [was[id]] : [])].map(norm).filter(Boolean);
+      const names = [k.label, ...(k.alias || []), ...(was[id] ? [was[id]] : [])], labels = names.map(norm).filter(Boolean);
+      if (rs.length && names.some(l => { const ls = ruStems(l); return ls.length && rs.every(w => ls.includes(w)) && (ST.keys.includes(id) || ls.length === rs.length); })) return true; // 모르는 단어는 여기서도 온전히 쳐야 한다
       if (!ST.keys.includes(id)) return labels.some(l => l === n || l === nf || inside(l));
       return labels.some(l => l === n || l === nf || (n.length >= 2 && l.includes(n)) || inside(l));
     }).map(([id]) => id);
@@ -3278,7 +3282,7 @@
     }
     const BY = {}, before = census(BY);
     const met = Object.values(C.people || {}).some(p => p.key === id && ST.asked[p.id]);
-    if (unsaid(said, id) && !met) { if (!asWas()) ST.kas = { lang: MG.I18N.lang, m: {} }; ST.kas.m[id] = C.keywords[id].hear || said.trim(); } // hear: 가게 이름으로만 불리는 사람은 「기무라 씨」처럼 사람으로 적는다
+    if (unsaid(said, id) && !met) { if (!asWas()) ST.kas = { lang: MG.I18N.lang, m: {} }; ST.kas.m[id] = C.keywords[id].hear || MG.I18N.nom(said.trim()); } // hear: 가게 이름으로만 불리는 사람은 「기무라 씨」처럼 사람으로 적는다
     ST.keys.push(id); save();
     const gained = census() - before;
     if (gained > 0) cue('clue'); else sfx('ink');

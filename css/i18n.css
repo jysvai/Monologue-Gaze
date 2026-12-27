@@ -49,3 +49,8 @@ html[lang="ja"] :is(.scrawl,h1,h2,h3){word-break:keep-all;word-break:auto-phrase
 html[lang="zh"] .scrawl{word-break:keep-all}
 /* 일본어 표 칸은 말마디에서만 꺾는다 (フランク・デル/ガド 대신). 지원하지 않는 브라우저는 글자 사이에서 꺾는다 */
 html[lang="ja"] .b-tbl :is(td,th){word-break:normal;word-break:auto-phrase}
+
+/* 독일어·러시아어는 낱말이 길어 115px 검색칸에 안내 글도 이름(метеостанция)도 다 들어가지 않는다: 종이 사건에서는 검색칸이 한 줄을 다 쓰고 단추는 아래 오른쪽으로. 화면 속 검색창은 안내 글을 조금 작게 */
+html:is([lang="de"],[lang="ru"]) .case-view[data-frame="papers"] .arch-f{flex-wrap:wrap;justify-content:flex-end}
+html:is([lang="de"],[lang="ru"]) .case-view[data-frame="papers"] .arch-f input{flex:1 1 100%}
+html:is([lang="de"],[lang="ru"]) :is(.arch-f,.q-f) input::placeholder{font-size:.86em;letter-spacing:0}

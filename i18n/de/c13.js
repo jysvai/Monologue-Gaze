@@ -234,7 +234,7 @@ MG.I18N.put("de", "c13", {
 "13652a4tl8i": "Haram Nachbarn",
 "25vc6lhukuk": "Haram Nachbarn · Saesol-dong",
 "xcy7yccpqd": "Nachbarschafts-App, im Browser des Laptops geöffnet. Suche mit Wörtern aus dem Notizbuch.",
-"9pg476rc6m": "In der Nachbarschaft suchen",
+"9pg476rc6m": "Im Viertel suchen",
 "22luzsqnpem": "Terminal",
 "23317qcbx2m": "Abfragen",
 "24wyb4e9jue": "Abfrage-Terminal der Kriminalabteilung. Kryptoadresse (so wie in den Akten oder nur die letzten sechs Zeichen) · Sendungsnummer · Telefonnummer exakt eingeben.",
