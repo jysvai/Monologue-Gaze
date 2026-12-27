@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Monologue Gaze — 번역 도구 (js/i18n.js 와 짝)
  *
- *   node tools/i18n.js src <부분> [파일]      번역할 원문을 JSON 으로 뽑는다 (부분: ui · finale · c00 … c15)
+ *   node tools/i18n.js src <부분> [파일]      번역할 원문을 JSON 으로 뽑는다 (부분: ui · finale · c00 … c16)
  *   node tools/i18n.js put <언어> <부분> <파일>  번역 JSON 을 i18n/<언어>/<부분>.js 에 넣는다 (검사를 통과한 것만)
  *   node tools/i18n.js check [언어] [부분]      빠진 것 · 낡은 것(원문이 바뀐 것) · 어긋난 것을 알려 준다
  *   node tools/i18n.js prune [언어] [부분]      낡은 것(지금 원문에 없는 열쇠)을 번역 파일에서 걷어 낸다

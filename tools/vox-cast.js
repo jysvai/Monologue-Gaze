@@ -69,4 +69,12 @@ module.exports = {
   'c15/p_harin': 'Female voice, a nurse woman of about 32, grown-up woman voice, breathless and anxious',
   'c15/p_woobin': 'Young male voice, a delivery rider man of about 25, adult male voice, talking fast',
   'c15/p_jisu': 'Female voice, a police officer woman of about 35, calm professional adult voice, carrying regret',
+  'c16/p_dyomin': 'Young male voice, a weather observer man of about 25, clear adult male voice, earnest and a little stiff',
+  'c16/p_tamara': 'Female voice, a radio operator woman of about 28, low quiet grown-up woman voice, guarded and tense',
+  'c16/p_gurov': 'Male voice, a station mechanic of about 47, deep rough masculine voice, gruff and distrustful, an ex-convict',
+  'c16/p_nester': 'Male voice, a geologist of about 44, firm confident masculine voice, a leader used to the outdoors',
+  'c16/p_tasman': 'Male voice, a hunter of about 50, deep solid dry masculine voice, few words, dignified and calm',
+  'c16/p_fomina': 'Female voice, a mountaineering instructor woman of about 45, firm warm mature voice, holding back grief',
+  'c16/p_aunt': 'Female voice, a textile worker woman of about 52, low tired warm voice of an older woman, grieving',
+  'c16/p_travkin': 'Elderly male voice, a night watchman of about 58, worn thin low voice of an older man, slow and honest, speaking on the telephone',
 };

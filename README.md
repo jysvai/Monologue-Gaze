@@ -2,11 +2,11 @@
 
 > 시간은 흐르지만, 새겨진 기록은 거짓말을 하지 않는다.
 
-**English:** A free detective game that runs in the browser. A detective who transferred out left you a drawer of cold case files. You read the records of each case (newspapers, statements, letters, chat logs), write words in your notebook, and use them to search the archive and question people. 16 cases, from London in 1888 to Seoul in 2025. Playable in English, Japanese, Simplified Chinese, Russian, German and Korean.
+**English:** A free detective game that runs in the browser. A detective who transferred out left you a drawer of cold case files. You read the records of each case (newspapers, statements, letters, chat logs), write words in your notebook, and use them to search the archive and question people. 17 cases, from London in 1888 to Seoul in 2025. Playable in English, Japanese, Simplified Chinese, Russian, German and Korean.
 **Play:** https://jysvai.itch.io/monologue-gaze · in the browser: https://jysvai.github.io/Monologue-Gaze/ · **Press kit:** https://jysvai.github.io/Monologue-Gaze/press/
 **About the game:** [English](https://jysvai.github.io/Monologue-Gaze/en/) · [한국어](https://jysvai.github.io/Monologue-Gaze/ko/) · [日本語](https://jysvai.github.io/Monologue-Gaze/ja/) · [中文](https://jysvai.github.io/Monologue-Gaze/zh/) · [Русский](https://jysvai.github.io/Monologue-Gaze/ru/) · [Deutsch](https://jysvai.github.io/Monologue-Gaze/de/)
 
-기록을 읽어 사건을 푸는 웹 추리 게임. 1888년부터 2014년까지의 미제 사건 열두 건과 수사 시계가 도는 현행 사건 세 건이 들어 있다.
+기록을 읽어 사건을 푸는 웹 추리 게임. 1888년부터 2014년까지의 미제 사건 열세 건과 수사 시계가 도는 현행 사건 세 건이 들어 있다.
 플레이어는 서울서부경찰서 강력2팀의 신입 형사가 되어, 전임자 M이 남긴 서랍 속 사건 파일을 연다.
 걸어 다니는 장면은 없다. 그 시대의 신문, 진술서, 편지, 숙박부, 녹취록, 미니홈피, 메신저를 뒤지고
 수첩에 적은 단어로 다음 기록을 찾아 들어간다.
@@ -14,6 +14,7 @@
 - **CASE 00** 청운하이츠 504호 (2025, 튜토리얼)
 - **CASE 01–12** 1888 런던 · 1923 바이에른 · 1935 경성 · 1968 도쿄 · 1968–69 미국 서부 · 1969 노르웨이 · 1971 서울 · 1991 서울 · 2006 은천 · 2014 항구도시 · 1986 은천강 · 1994 도쿄
 - **CASE 13–15 · 현행 사건** 2023 마약 「던지기」 유통 · 2021 보이스피싱 현금 수거에 이용된 10대 · 2024 스토킹 피해자 실종. 수사 시계가 도는 동안 영장을 신청해 가며 기한 안에 끝내야 한다
+- **CASE 16 · 맨 끝 칸** 1963 북우랄. 선배가 남긴 서랍과 따로, 맨 끝 칸에 새로 들어온 기록
 
 난이도는 ★3 부터 ★5 까지. 막히면 수첩의 「막혔을 때 짚어 보기」가 아직 손대지 않은 곳을 하나 짚어 준다 (안 펼친 기록, 안 만난 사람, 읽고도 안 적은 단어 같은 것). 한 번 더 누르면 그게 어느 기록, 누구인지까지 알려 주고, ★5 사건에서는 어느 쪽인지만 알려 준다. 별이 **빨간** 사건은 잔혹한 내용이 있어 폴더에 「혐오감 주의」가 붙고, 처음 열 때 한 번 더 묻는다. 이런 사건은 화면 가장자리와 기록지에 마른 핏자국이 번지고, 현장 사진이 가림 없이 나오며, 검안서·감식 기록·진술이 더 참혹한 판으로 바뀐다 (단서와 숫자는 같다). 끔찍한 기록을 처음 펼치면 봉투에서 사진이 미끄러져 나오는 소리와 함께 화면이 잠깐 검붉게 가라앉는다. 기록실 위쪽 「잔혹 표현」 단추로 이런 연출을 모두 끌 수 있다. 끄면 핏자국이 사라지고, 사진은 흐리게 가려지며 (시신이 드러난 사진은 천을 덮은 판으로), 글은 건조한 원래 판으로 돌아간다.
 

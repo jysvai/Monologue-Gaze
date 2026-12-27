@@ -68,6 +68,7 @@ const CAST = {
   'c13/p_oh': [112, 'brian', 0.95, 0.4, '[defensive]'], 'c13/p_woojin': [138, 'charlie', 1.05, 0.3, '[nervous]'], 'c13/p_jihan': [128, 'will', 1, 0.3, '[hesitant]'], 'c13/p_choi': [205], 'c13/p_kim': [188],
   'c14/p_seok': [118, 'eric', 0.95, 0.4, '[calm]'], 'c14/p_taeo': [135, 'liam', 1, 0.3, '[defensive]'], 'c14/p_siwoo': [148, 'will', 0.95, 0.25, '[shaky]'], 'c14/p_jeongrye': [205], 'c14/p_oksun': [220], 'c14/p_eunju': [195], 'c14/p_changhoon': [108],
   'c15/p_harin': [225], 'c15/p_junhyuk': [118, 'daniel', 0.95, 0.35, '[cold]'], 'c15/p_landlord': [102, 'bill', 0.9, 0.4, '[annoyed]'], 'c15/p_woobin': [138], 'c15/p_minjae': [112, 'callum', 0.9, 0.3, '[hesitant]'], 'c15/p_jisu': [205],
+  'c16/p_lapin': [92, 'brian', 0.9, 0.5, '[calm]'], 'c16/p_dyomin': [128], 'c16/p_tamara': [205], 'c16/p_gurov': [90], 'c16/p_nester': [105], 'c16/p_tasman': [95], 'c16/p_fomina': [200], 'c16/p_aunt': [188], 'c16/p_travkin': [108],
 };
 
 // 주인공 대사: 추궁할 때, 결정적인 단서가 맞아떨어질 때, 보고서를 올릴 때

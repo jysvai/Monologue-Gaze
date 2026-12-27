@@ -390,6 +390,7 @@ function check(c) {
     if (k === sol.culprit) err(`solution.with "${k}" 가 범인과 같다`);
     if (!['acc', 'hid'].includes(r)) err(`solution.with "${k}": 역할은 acc(공범) · hid(알고도 감춤)`);
   });
+  (sol.same || []).forEach(k => { if (!K[k] || K[k].type !== 'person' || k === sol.culprit) err(`solution.same "${k}" 는 범인이 아닌 사람 단어여야 한다`); });
   Object.entries(sol.withOk || {}).forEach(([k, rs]) => {
     if (!K[k] || K[k].type !== 'person') err(`solution.withOk "${k}" 가 사람 단어가 아님`);
     if (!Array.isArray(rs) || !rs.length || rs.some(r => !['', 'acc', 'hid'].includes(r))) err(`solution.withOk "${k}": ['', 'acc', 'hid'] 가운데에서 고른 배열`);

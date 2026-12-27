@@ -1,7 +1,7 @@
 # Monologue Gaze — 이미지 프롬프트 모음
 
 > 이 파일은 `node tools/prompts.js` 로 자동 생성됩니다. 프롬프트를 고치려면 각 사건 파일(`cases/*.js`)의 `art` 항목을 고친 뒤 다시 생성하세요.
-총 **258장**.
+총 **277장**.
 
 
 ## 쓰는 법
@@ -1884,3 +1884,141 @@ Forensic photograph at 11 p.m. taken from behind a small silver hatchback parked
 Edit of carlot (same frame, same pixels): the same lot at 21:54 during the shower, before anyone touched it — a black smartphone lies flat with its dark screen up on the wet gravel beside the left rear wheel, exactly over the patch that is dry at 23:05, beaded with raindrops and half in the wheel's shadow. Nothing else changes.
 ```
 - **꼭 보여야 할 것**: 지금 사진(carlot)과 픽셀까지 같은 구도 · 23:05에 마른 직사각형 자리에 검은 휴대폰 (화면 꺼짐 · 빗방울) · 그 밖에는 바꾸지 않음
+
+## CASE 16 · 일곱 번째 숟가락 (1963, 북우랄 보팅뇨르 산 (가상 지명))
+
+- 사건 파일: `cases/c16-ural-1963.js` · 이미지 19장 · 난이도 ★★★★★
+- **혐오감 주의 사건 (빨간 별)**: 폴더 표지에는 게임이 「혐오감 주의」 스티커를 붙이고 흐리게 처리한다. 🔞 그림은 흐리게 가려진 채 나오고 눌러야 보인다. **수위** — 범행 흔적은 진하게: 벽의 비산흔, 바닥의 낙하흔, 닦아 낸 호 모양 자국, 줄눈·배수구에 스민 피, 피가 밴 포대·봉투, 루미놀 반응. 시신은 천·방수포·포대·봉투에 가려진 채로, 손·아래팔·발, 비닐 너머 비치는 팔다리 윤곽, 매듭에 걸린 머리카락 정도까지. 절단면·장기·상처·죽은 사람의 얼굴은 넣지 않는다. 생성 AI 가 거절하면 한 단계 낮춰(예: 손 → 비닐 너머 윤곽) 다시 만들고 저장한다.
+- **공통 스타일** (각 프롬프트 뒤에 붙이기):
+```
+Northern Urals, USSR, winter and spring 1963: black-and-white 35 mm photographs (Zorki / FED camera look, fine to medium grain, slightly soft lens, plain documentary framing) taken by hikers and by district investigators. Period-correct Soviet clothing and objects only. No borders, no captions, no stamps, no logos, no readable text unless asked for. Every face is invented and resembles nobody real. Dead people are only shown covered, from behind or as boots and clothing: no open wounds, no dead faces.
+```
+- **생성 규칙 v2 적용**: 공통 스타일 뒤에 맨 위 「추가 스타일」 문단도 붙인다.
+
+### c16/cover — 기록실 폴더 표지 — 눈 덮인 등성이의 천막과 숲으로 내려가는 발자국
+- 저장 경로: `img/c16/cover.webp` · 비율: 4:3
+```
+Winter 1963 black-and-white photograph of a lonely mountain shoulder in the Northern Urals at dawn: a small torn canvas tent half pressed down by wind-packed snow, and five lines of footprints leading away from it down the slope toward a dark forest edge far below; a low heavy sky. No people.
+```
+- 주의: 표지는 흐림 처리 없이 보인다. 시신과 핏자국을 넣지 않는다.
+
+### c16/plan — 등성이 약도 (지도의 바탕)
+- 저장 경로: `img/c16/plan.webp` · 비율: 4:3
+```
+Hand-drawn investigator sketch map on cream paper: contour lines of a ridge falling to the north-east, a forest edge in the upper right, a gully with a stream in the lower middle, a dashed marked trail running to the lower right corner. No writing.
+```
+
+### c16/spoons7 — 유류품 사진 — 담요 위에 늘어놓은 숟가락 일곱 개
+- 저장 경로: `img/c16/spoons7.webp` · 비율: 4:3
+```
+Evidence photograph taken straight down onto a coarse dark blanket: seven spoons laid side by side in one row; the seventh, at the far right, is old worn aluminium with a hole drilled through the end of its handle.
+```
+- **꼭 보여야 할 것**: 숟가락 일곱 개 · 맨 오른쪽 것 자루 끝에 구멍 · 한쪽 가장자리가 닳아 평평함
+
+### c16/train_frame — 필름 1통 4번 — 기차 창에 숟가락을 비춰 든 베라
+- 저장 경로: `img/c16/train_frame.webp` · 비율: 4:3
+```
+Amateur snapshot inside a Soviet hard-class sleeping carriage in January 1963: a young woman by the frosted window holds up a worn aluminium spoon against the light; a small hole is drilled at the end of its handle.
+```
+- **꼭 보여야 할 것**: 창에 비춰 든 숟가락 · 자루 끝의 구멍
+
+### c16/table_hands — 필름 1통 21번 — 관측소 식탁에서 잔을 감싸 쥔 손
+- 저장 경로: `img/c16/table_hands.webp` · 비율: 4:3
+```
+Amateur snapshot at a long wooden table inside a remote mountain weather station in February 1963: a man whose face is cut off above the mouth holds a white enamel mug in both bare hands; every finger is whole.
+```
+- **꼭 보여야 할 것**: 두 손 다 온전한 다섯 손가락 · 새끼손가락 손톱이 보임 · 얼굴은 입 위에서 잘림
+
+### c16/footprints — 현장 사진 — 솟아 있는 맨발 자국과 스키 자국
+- 저장 경로: `img/c16/footprints.webp` · 비율: 4:3
+```
+Investigator photograph on a windswept mountain slope: barefoot and stockinged footprints standing up as raised columns of packed snow, in parallel evenly spaced lines, and to their right one pair of ski tracks raised to the same height.
+```
+- **꼭 보여야 할 것**: 발자국과 스키 자국이 모두 솟아 있음 · 높이가 같음 · 나란함
+
+### c16/tape — 자기온도계 기록지 — 2월 5일 낮부터 6일 낮까지
+- 저장 경로: `img/c16/tape.webp` · 비율: 4:3
+```
+A strip of recording paper from a drum thermograph: cream paper with orange curved time lines and horizontal temperature lines, one violet ink line that runs level, then falls steeply, then levels out; small vertical ticks at three observation hours.
+```
+
+### c16/tent_site — 천막 검증 조서 첨부 — 찢긴 천막과 안에 남은 등산화
+- 저장 경로: `img/c16/tent_site.webp` · 비율: 4:3
+```
+Investigator photograph, February 1963: a canvas tent half pressed down by packed snow on a bare slope, its long wall slashed open; through the opening five pairs of boots stand in a neat row with rucksacks behind them; two searchers in padded jackets seen from behind at the edges.
+```
+- **꼭 보여야 할 것**: 등산화 다섯 켤레 · 긴 칼자국 · 지붕 모서리의 작은 구멍
+
+### c16/fire_site — 모닥불 자리 검증 조서 첨부 — 낙엽송 밑, 덮개를 씌운 두 사람 🔞 열람 주의
+- 저장 경로: `img/c16/fire_site.webp` · 비율: 4:3
+```
+Investigator photograph at the edge of a northern forest, February 1963: under an old larch with broken lower branches lie the remains of a small fire, and beside it two people completely covered by a rough blanket; only two feet in torn wool socks show.
+```
+- 주의: 얼굴·상처는 보이지 않게. 덮개와 발끝까지만.
+
+### c16/den_site — 모닥불 자리 검증 조서 첨부 — 눈굴 🔞 열람 주의
+- 저장 경로: `img/c16/den_site.webp` · 비율: 4:3
+```
+Investigator photograph: a low den dug into a snowbank; inside, on fir branches, two people lie with their backs to the camera, wearing a mixture of other people's clothes with patches cut out; a lantern and a shovel at the opening.
+```
+- 주의: 얼굴은 보이지 않게.
+
+### c16/larch — 모닥불 자리 검증 조서 첨부 — 낙엽송에 새긴 글자
+- 저장 경로: `img/c16/larch.webp` · 비율: 4:3
+```
+Close photograph of an old larch trunk in winter: a book-sized area of bark has been peeled away and two lines of large uneven Cyrillic capitals are cut into the pale wood with a pocket knife: "НЕ" above "ЛАПИН".
+```
+- **꼭 보여야 할 것**: 글자는 정확히 두 줄, 위 「НЕ」 아래 「ЛАПИН」. 틀린 글자 없음.
+
+### c16/gully — 골짜기 검증 조서 첨부 — 눈더미 밑에서 드러난 사람 🔞 열람 주의
+- 저장 경로: `img/c16/gully.webp` · 비율: 4:3
+```
+Investigator photograph in a mountain gully in May 1963: from under a melting overhang of old snow the legs of a person in wool trousers and fully laced boots stick out over a trickle of meltwater; the upper body is still under the snow; two men stand far up the slope.
+```
+- 주의: 윗몸·얼굴·상처는 눈 밑에.
+
+### c16/morgue — 검시 의견서 첨부 — 덮개를 씌운 다섯 사람 🔞 열람 주의
+- 저장 경로: `img/c16/morgue.webp` · 비율: 4:3
+```
+Small district hospital mortuary in March 1963: five tables with people completely covered by white sheets, one hand hanging out from under the nearest sheet; folded clothes with blank tags on a bench; a doctor in white seen from behind at a desk by the window.
+```
+- 주의: 얼굴·상처는 보이지 않게.
+
+### c16/station_ext — 근무표 첨부 — 세들로비나 관측소
+- 저장 경로: `img/c16/station_ext.webp` · 비율: 4:3
+```
+A remote Soviet mountain weather station in winter 1963: a low log house with smoke, a tall radio mast, a white louvred instrument screen on legs, and a rope strung on posts from the house to the screen.
+```
+
+### c16/peshnya — 비품 대장 첨부 — 얼음 끌 1호
+- 저장 경로: `img/c16/peshnya.webp` · 비율: 4:3
+```
+Evidence photograph on a plain table: an ice chisel, a long wooden shaft ending in a heavy forged iron spike with a square cross-section that tapers to a point; a folding wooden ruler beside it; a blank paper tag tied on.
+```
+- **꼭 보여야 할 것**: 쇠끝 단면이 정사각형
+
+### c16/news61 — 「북부 노동자」 1961년 9월 17일 — 관측소 사람들
+- 저장 경로: `img/c16/news61.webp` · 비율: 4:3
+```
+Coarse halftone newspaper photograph from September 1961: four people in padded jackets stand in front of a white instrument screen; the oldest, a tall man in a fur hat at the far left, has turned his head away from the camera.
+```
+- **꼭 보여야 할 것**: 맨 왼쪽 남자는 얼굴이 보이지 않게 고개를 돌림
+
+### c16/diary — 등산일지 첨부 — 잘려 나간 두 장
+- 저장 경로: `img/c16/diary.webp` · 비율: 4:3
+```
+An open notebook lying on a wooden table: the left page is full of blurred handwriting; in the fold two leaves have been cut out with a knife, leaving two narrow straight stubs; the right page is blank; a pencil on a string.
+```
+- **꼭 보여야 할 것**: 제본 쪽에 반듯한 밑동 둘
+
+### c16/notebook — 감정서 첨부 — 펴서 말린 수첩 여섯 장
+- 저장 경로: `img/c16/notebook.webp` · 비율: 4:3
+```
+Laboratory photograph: six small water-damaged notebook pages, washed almost blank, laid flat in a row under a sheet of glass; tweezers and a magnifier at the edge.
+```
+
+### c16/cairn — 돌무지 재검증 첨부 — 밑동의 얼룩 🔞 열람 주의
+- 저장 경로: `img/c16/cairn.webp` · 비율: 4:3
+```
+Investigator photograph in May 1963: a waist-high cairn of flat stones with a wooden post on a bare ridge; in the old snow at its foot a dark stain has come up as the snow melted, marked with small paper flags. No people.
+```

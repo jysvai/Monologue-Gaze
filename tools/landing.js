@@ -55,9 +55,9 @@ const tr = (l, id, s) => {
 const L = {
   en: {
     locale: 'en_US',
-    title: 'Free browser detective game: 16 cases from the records | Monologue Gaze',
-    desc: 'Free browser detective game. Twelve cold cases across a century and three live cases on a clock, solved from newspapers, statements, letters and transcripts.',
-    kicker: 'Free browser game · 16 cases · 1888–2025',
+    title: 'Free browser detective game: 17 cases from the records | Monologue Gaze',
+    desc: 'Free browser detective game. Thirteen cold cases across a century and three live cases on a clock, solved from newspapers, statements, letters and transcripts.',
+    kicker: 'Free browser game · 17 cases · 1888–2025',
     tag: 'A detective game where you solve cases by reading the records.',
     play: 'Play in your browser', itch: 'itch.io page',
     video: 'Gameplay, 1 min',
@@ -70,7 +70,7 @@ const L = {
     facts: [
       ['Price', 'Free'],
       ['Platform', 'Web browser, no download (desktop recommended, phones work)'],
-      ['Cases', '16 · a 25-minute practice case, then 35–50 min each · about 10 hours in total'],
+      ['Cases', '17 · a 25-minute practice case, then 35–50 min each · about 11 hours in total'],
       ['Languages', 'Korean (original), English, Japanese, Simplified Chinese, Russian, German'],
       ['Voices', 'Korean, with subtitles in every language'],
       ['Saves', 'Progress stays in this browser'],
@@ -89,7 +89,7 @@ const L = {
     ],
     cs: ['Cases', 'The drawer'],
     th: ['No.', 'Case', 'Year', 'Setting', 'Length', 'Difficulty'],
-    groups: ['Practice case', 'Cold cases', 'Live cases'], practice: 'practice',
+    groups: ['Practice case', 'Cold cases', 'Last slot · new arrival', 'Live cases'], practice: 'practice',
     note: 'Red stars mark cases with graphic descriptions and crime scene photos showing bodies. The Graphic content switch in the records room covers the photos and swaps the text for a toned-down version with the same clues. Every case is a new story that borrows only motifs from real unsolved cases; all people, places and organizations are fictional.',
     sh: ['Screenshots', 'On screen'],
     cap: { interview: 'Interviewing a witness', room: 'The records room', board: 'The whereabouts board', scene: 'A statement breaks across the table', with: 'The report: others involved' },
@@ -99,9 +99,9 @@ const L = {
   },
   ko: {
     locale: 'ko_KR',
-    title: '무료 웹 추리 게임, 기록으로 푸는 사건 16건 | Monologue Gaze',
-    desc: '한 세기에 걸친 미제 사건 열두 건을 기록만으로 쫓고, 시계가 도는 현행 사건 세 건을 직접 수사하는 무료 웹 추리 게임. 신문, 진술서, 편지, 녹취록을 뒤지고, 현행 사건에서는 기한 안에 영장을 신청한다.',
-    kicker: '무료 웹 게임 · 사건 16건 · 1888–2025',
+    title: '무료 웹 추리 게임, 기록으로 푸는 사건 17건 | Monologue Gaze',
+    desc: '한 세기에 걸친 미제 사건 열세 건을 기록만으로 쫓고, 시계가 도는 현행 사건 세 건을 직접 수사하는 무료 웹 추리 게임. 신문, 진술서, 편지, 녹취록을 뒤지고, 현행 사건에서는 기한 안에 영장을 신청한다.',
+    kicker: '무료 웹 게임 · 사건 17건 · 1888–2025',
     tag: '기록을 읽어 사건을 푸는 추리 게임.',
     play: '브라우저에서 하기', itch: 'itch.io 페이지',
     video: '플레이 영상, 1분',
@@ -114,7 +114,7 @@ const L = {
     facts: [
       ['가격', '무료'],
       ['플랫폼', '웹 브라우저, 내려받기 없음 (PC 권장, 휴대폰도 된다)'],
-      ['사건', '16건 · 연습 사건 약 25분, 나머지는 한 건에 35–50분 · 모두 열 시간 남짓'],
+      ['사건', '17건 · 연습 사건 약 25분, 나머지는 한 건에 35–50분 · 모두 열한 시간 남짓'],
       ['언어', '한국어(원문), 영어, 일본어, 중국어(간체), 러시아어, 독일어'],
       ['목소리', '한국어 음성, 모든 언어에 자막'],
       ['저장', '진행 상황은 이 브라우저에 저장된다'],
@@ -133,7 +133,7 @@ const L = {
     ],
     cs: ['사건', '서랍 속 사건'],
     th: ['번호', '사건', '연도', '장소', '시간', '난이도'],
-    groups: ['연습 사건', '미제 사건', '현행 사건'], practice: '연습',
+    groups: ['연습 사건', '미제 사건', '맨 끝 칸 · 새로 들어온 기록', '현행 사건'], practice: '연습',
     note: '별이 빨간 사건에는 잔혹한 묘사와 시신이 드러난 현장 사진이 나온다. 기록실의 「잔혹 표현」 단추로 끄면 사진은 가려지고 글은 건조한 판으로 바뀐다. 단서는 같다. 모든 사건은 실제 미제 사건의 모티프만 빌려 새로 지은 이야기이고, 인물·장소·기관은 모두 허구다.',
     sh: ['스크린숏', '화면'],
     cap: { interview: '목격자 탐문', room: '기록실', board: '행적표', scene: '메모로 깨진 진술, 마주 앉은 사람', with: '보고서의 「함께 엮인 사람」 칸' },
@@ -143,9 +143,9 @@ const L = {
   },
   ja: {
     locale: 'ja_JP',
-    title: '記録だけで解く無料ブラウザ推理ゲーム（全16事件） | Monologue Gaze',
-    desc: 'ブラウザで遊べる無料の推理ゲーム。新聞、供述調書、手紙、録取記録だけを手がかりに、一世紀にわたる未解決事件12件と、捜査時計が進む現行事件3件を追う。',
-    kicker: '無料ブラウザゲーム · 16事件 · 1888–2025',
+    title: '記録だけで解く無料ブラウザ推理ゲーム（全17事件） | Monologue Gaze',
+    desc: 'ブラウザで遊べる無料の推理ゲーム。新聞、供述調書、手紙、録取記録だけを手がかりに、一世紀にわたる未解決事件13件と、捜査時計が進む現行事件3件を追う。',
+    kicker: '無料ブラウザゲーム · 17事件 · 1888–2025',
     tag: '記録を読んで事件を解く推理ゲーム。',
     play: 'ブラウザで遊ぶ', itch: 'itch.io のページ',
     video: 'プレイ映像、1分',
@@ -158,7 +158,7 @@ const L = {
     facts: [
       ['価格', '無料'],
       ['動作環境', 'ウェブブラウザ、ダウンロード不要（PC推奨、スマートフォンでも遊べる）'],
-      ['事件', '16件 · 練習事件は約25分、ほかは1件35〜50分 · 合計約10時間'],
+      ['事件', '17件 · 練習事件は約25分、ほかは1件35〜50分 · 合計約11時間'],
       ['言語', '韓国語（原文）、英語、日本語、中国語（簡体字）、ロシア語、ドイツ語'],
       ['音声', '韓国語の音声、全言語に字幕'],
       ['セーブ', '進行状況はこのブラウザに保存される'],
@@ -177,7 +177,7 @@ const L = {
     ],
     cs: ['事件', '引き出しの中身'],
     th: ['番号', '事件', '年', '場所', '所要時間', '難易度'],
-    groups: ['練習事件', '未解決事件', '現行事件'], practice: '練習',
+    groups: ['練習事件', '未解決事件', '末尾の棚 · 新しく届いた記録', '現行事件'], practice: '練習',
     note: '赤い星の事件には残酷な描写と、遺体が写った現場写真が出てくる。記録室の「残酷表現」ボタンでオフにすると、写真は隠され、文章は抑えた版に変わる。手がかりは同じ。すべての事件は実在の未解決事件のモチーフだけを借りた創作で、人物・場所・機関はすべて架空のもの。',
     sh: ['スクリーンショット', '画面'],
     cap: { interview: '目撃者への聞き込み', room: '記録室', board: '行動表', scene: 'メモで崩れた証言、向かいに座る相手', with: '報告書の「共に関わった者」欄' },
@@ -187,9 +187,9 @@ const L = {
   },
   zh: {
     locale: 'zh_CN',
-    title: '只凭档案破案的免费浏览器推理游戏（16起案件） | Monologue Gaze',
-    desc: '可在浏览器中免费游玩的推理游戏。只凭报纸、口供、信件和笔录，追查横跨一个世纪的12起悬案，以及侦查时钟不停走动的3起现案。',
-    kicker: '免费浏览器游戏 · 16起案件 · 1888–2025',
+    title: '只凭档案破案的免费浏览器推理游戏（17起案件） | Monologue Gaze',
+    desc: '可在浏览器中免费游玩的推理游戏。只凭报纸、口供、信件和笔录，追查横跨一个世纪的13起悬案，以及侦查时钟不停走动的3起现案。',
+    kicker: '免费浏览器游戏 · 17起案件 · 1888–2025',
     tag: '一款靠阅读档案破案的推理游戏。',
     play: '在浏览器中开始', itch: 'itch.io 页面',
     video: '游戏实录，1分钟',
@@ -202,7 +202,7 @@ const L = {
     facts: [
       ['价格', '免费'],
       ['平台', '网页浏览器，无需下载（推荐电脑，手机也能玩）'],
-      ['案件', '16起 · 练习案件约25分钟，其余每起35–50分钟 · 共约10小时'],
+      ['案件', '17起 · 练习案件约25分钟，其余每起35–50分钟 · 共约11小时'],
       ['语言', '韩语（原文）、英语、日语、简体中文、俄语、德语'],
       ['语音', '韩语配音，所有语言均有字幕'],
       ['存档', '进度保存在当前浏览器中'],
@@ -221,7 +221,7 @@ const L = {
     ],
     cs: ['案件', '抽屉里的案子'],
     th: ['编号', '案件', '年份', '地点', '时长', '难度'],
-    groups: ['练习案件', '悬案', '现案'], practice: '练习',
+    groups: ['练习案件', '悬案', '最末一格 · 新到的卷宗', '现案'], practice: '练习',
     note: '红色星级的案件包含血腥描写和露出遗体的现场照片。用档案室里的「血腥内容」按钮关闭后，照片会被遮住，文字换成克制的版本，线索不变。所有案件都只借用真实悬案的母题，是全新的故事，人物、地点和机构均为虚构。',
     sh: ['截图', '画面'],
     cap: { interview: '问询目击者', room: '档案室', board: '行踪表', scene: '被笔记戳破的证词，坐在对面的人', with: '报告里的“一同牵涉的人”一栏' },
@@ -231,9 +231,9 @@ const L = {
   },
   ru: {
     locale: 'ru_RU',
-    title: 'Бесплатный браузерный детектив: 16 дел по документам | Monologue Gaze',
-    desc: 'Бесплатный детектив в браузере. Двенадцать нераскрытых дел за целый век и три оперативных дела с жёстким сроком, всё по документам: газеты, показания, письма, протоколы.',
-    kicker: 'Бесплатная браузерная игра · 16 дел · 1888–2025',
+    title: 'Бесплатный браузерный детектив: 17 дел по документам | Monologue Gaze',
+    desc: 'Бесплатный детектив в браузере. Тринадцать нераскрытых дел за целый век и три оперативных дела с жёстким сроком, всё по документам: газеты, показания, письма, протоколы.',
+    kicker: 'Бесплатная браузерная игра · 17 дел · 1888–2025',
     tag: 'Детектив, в котором дела раскрывают чтением документов.',
     play: 'Играть в браузере', itch: 'Страница на itch.io',
     video: 'Как это выглядит в игре, 1 мин',
@@ -246,7 +246,7 @@ const L = {
     facts: [
       ['Цена', 'Бесплатно'],
       ['Платформа', 'Веб-браузер, без загрузки (лучше на компьютере, телефон тоже подойдёт)'],
-      ['Дела', '16 · учебное дело около 25 минут, остальные по 35–50 минут · всего около 10 часов'],
+      ['Дела', '17 · учебное дело около 25 минут, остальные по 35–50 минут · всего около 11 часов'],
       ['Языки', 'корейский (оригинал), английский, японский, китайский (упрощённый), русский, немецкий'],
       ['Озвучка', 'корейские голоса, субтитры на всех языках'],
       ['Сохранения', 'прогресс хранится в этом браузере'],
@@ -265,7 +265,7 @@ const L = {
     ],
     cs: ['Дела', 'Содержимое ящика'],
     th: ['№', 'Дело', 'Год', 'Место', 'Время', 'Сложность'],
-    groups: ['Учебное дело', 'Нераскрытые дела', 'Оперативные дела'], practice: 'учебное',
+    groups: ['Учебное дело', 'Нераскрытые дела', 'Последняя ячейка · новые поступления', 'Оперативные дела'], practice: 'учебное',
     note: 'Дела с красными звёздами содержат жестокие описания и снимки с места преступления, на которых видны тела. Переключатель «Жестокие сцены» в архиве скрывает снимки и заменяет текст сдержанной версией с теми же уликами. Все дела — новые истории, которые берут у реальных нераскрытых дел только мотивы; все люди, места и организации вымышлены.',
     sh: ['Скриншоты', 'Экран'],
     cap: { interview: 'Опрос свидетеля', room: 'Архив', board: 'Таблица передвижений', scene: 'Показания рушатся — человек напротив', with: 'Рапорт: графа «Причастные»' },
@@ -275,9 +275,9 @@ const L = {
   },
   de: {
     locale: 'de_DE',
-    title: 'Gratis-Detektivspiel im Browser: 16 Fälle aus Akten | Monologue Gaze',
-    desc: 'Kostenloses Detektivspiel im Browser. Zwölf ungelöste Fälle aus einem Jahrhundert und drei Echtzeitfälle auf der Uhr, nur anhand von Akten: Zeitungen, Aussagen, Briefe, Protokolle.',
-    kicker: 'Kostenloses Browserspiel · 16 Fälle · 1888–2025',
+    title: 'Gratis-Detektivspiel im Browser: 17 Fälle aus Akten | Monologue Gaze',
+    desc: 'Kostenloses Detektivspiel im Browser. Dreizehn ungelöste Fälle aus einem Jahrhundert und drei Echtzeitfälle auf der Uhr, nur anhand von Akten: Zeitungen, Aussagen, Briefe, Protokolle.',
+    kicker: 'Kostenloses Browserspiel · 17 Fälle · 1888–2025',
     tag: 'Ein Detektivspiel, in dem Sie Fälle lösen, indem Sie die Akten lesen.',
     play: 'Im Browser spielen', itch: 'Seite auf itch.io',
     video: 'Spielszenen, 1 Min.',
@@ -290,7 +290,7 @@ const L = {
     facts: [
       ['Preis', 'Kostenlos'],
       ['Plattform', 'Webbrowser, kein Download (am besten am Computer, das Handy geht auch)'],
-      ['Fälle', '16 · ein Übungsfall von etwa 25 Min., die übrigen je 35–50 Min. · insgesamt etwa 10 Stunden'],
+      ['Fälle', '17 · ein Übungsfall von etwa 25 Min., die übrigen je 35–50 Min. · insgesamt etwa 11 Stunden'],
       ['Sprachen', 'Koreanisch (Original), Englisch, Japanisch, Chinesisch (vereinfacht), Russisch, Deutsch'],
       ['Stimmen', 'koreanische Sprachausgabe, Untertitel in allen Sprachen'],
       ['Speichern', 'der Fortschritt bleibt in diesem Browser'],
@@ -309,7 +309,7 @@ const L = {
     ],
     cs: ['Fälle', 'Die Schublade'],
     th: ['Nr.', 'Fall', 'Jahr', 'Ort', 'Dauer', 'Schwierigkeit'],
-    groups: ['Übungsfall', 'Ungelöste Fälle', 'Echtzeitfälle'], practice: 'Übung',
+    groups: ['Übungsfall', 'Ungelöste Fälle', 'Letztes Fach · neu eingegangen', 'Echtzeitfälle'], practice: 'Übung',
     note: 'Fälle mit roten Sternen enthalten drastische Beschreibungen und Tatortfotos, auf denen Leichen zu sehen sind. Der Schalter „Drastische Inhalte“ im Archiv deckt die Fotos ab und ersetzt den Text durch eine zurückhaltende Fassung mit denselben Hinweisen. Alle Fälle sind neue Geschichten, die von echten ungelösten Fällen nur Motive leihen; alle Personen, Orte und Einrichtungen sind erfunden.',
     sh: ['Screenshots', 'Bilder'],
     cap: { interview: 'Befragung eines Zeugen', room: 'Das Archiv', board: 'Die Aufenthaltstafel', scene: 'Eine Aussage bricht am Vernehmungstisch', with: 'Der Bericht: weitere Beteiligte' },
@@ -335,7 +335,7 @@ const FONT = {
 const BODYFONT = { ko: '"Nanum Myeongjo", ', ja: '"Noto Serif JP", ', zh: '"Noto Serif SC", ' };
 
 function caseRows(l, t) {
-  const grp = c => (c.kind === 'tutorial' ? 0 : c.live ? 2 : 1);
+  const grp = c => (c.kind === 'tutorial' ? 0 : c.live ? 3 : c.own ? 2 : 1);
   let out = '', last = -1;
   for (const c of [...cases].sort((a, b) => grp(a) - grp(b) || a.no - b.no)) {
     const g = grp(c);

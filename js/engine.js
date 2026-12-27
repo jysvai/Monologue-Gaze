@@ -2708,7 +2708,7 @@
     c06: ['mug', 'inkpen', 'magnifier', 'glasses'], c07: ['ashtray', 'pencil', 'stamp', 'matchbox'],
     c08: ['mug', 'cassette', 'ashtray', 'clips'], c09: ['mug', 'pencil', 'flipphone', 'clips'],
     c10: ['takeaway', 'pencil', 'glasses', 'clips'], c11: ['mug', 'pencil', 'ashtray', 'stamp'],
-    c12: ['mug', 'glasses', 'pager', 'clips'],
+    c12: ['mug', 'glasses', 'pager', 'clips'], c16: ['matchbox', 'pencil', 'stamp', 'clips'],
     // 현행 사건: 당직 책상 — 무전기, 증거 봉투, 출입증 목줄, 캔 음료
     c13: ['radio', 'evidencebag', 'smartphone', 'energy'], c14: ['takeaway', 'lanyard', 'radio', 'evidencebag'],
     c15: ['radio', 'smartphone', 'lanyard', 'energy'],
@@ -3339,6 +3339,8 @@
   }
   // 읽으면 적힌다: 증거가 되는 줄(✎)이 읽는 칸에 다 들어와 잠깐 머물면 형사가 수첩에 옮겨 적는다 — 보이는 줄마다 눌러 적지 않아도 되게.
   // 나오는 중인 대답, 가려 둔 사진 설명, 지운 메모(drop)는 건너뛴다. 사진 설명처럼 ✎ 만 붙은 주석(pin)은 눌러야 적힌다
+  // 한 쪽씩 넘겨 읽으면 긴 줄이 칸 경계에 걸려 위아래로 나뉘어 보인다: 먼저 본 부분을 기억해 두고 이어 보면 다 읽은 것으로 친다 (줄마다 [위, 아래] 비율, 다시 그리면 처음부터)
+  const PART = new WeakMap();
   let SCAN = 0;
   const scanSoon = (ms = 700) => { clearTimeout(SCAN); SCAN = setTimeout(scanPins, ms); };
   function scanPins() {
@@ -3351,7 +3353,11 @@
       if (!q || !q.f || (ST.drop || []).includes(b.dataset.pin) || b.closest('.wait,.typing,.qa.live,.press-pick,[hidden]')) return false;
       const line = b.closest('.b-p,.b-say,.b-msg,tr,li,figcaption,.c-bub,.c-act,.b-note,p') || b, r = line.getBoundingClientRect();
       const seen = Math.min(r.bottom, bot) - Math.max(r.top, top);
-      return r.height > 0 && (seen >= r.height * 0.8 - 2 || seen >= (bot - top) * 0.7); // 줄이 거의 다 보이거나, 긴 줄(글이 긴 언어의 장부 칸은 한 줄이 300px 넘게 길어진다)이 칸을 거의 채울 때
+      if (r.height <= 0 || seen <= 0) return false;
+      const a = Math.max(0, (top - r.top) / r.height), z = Math.min(1, (bot - r.top) / r.height), m = PART.get(line);
+      const u = m && a <= m[1] + 0.05 && z >= m[0] - 0.05 ? [Math.min(a, m[0]), Math.max(z, m[1])] : [a, z];
+      PART.set(line, u);
+      return (u[1] - u[0]) * r.height >= r.height * 0.8 - 2 || seen >= (bot - top) * 0.7; // 줄이 거의 다 보이거나, 긴 줄(글이 긴 언어의 장부 칸은 한 줄이 300px 넘게 길어진다)이 칸을 거의 채울 때
     }).map(b => b.dataset.pin);
     if (refs.length) collect([...new Set(refs)]);
   }
@@ -3721,7 +3727,8 @@
     const sig = JSON.stringify([ST.report.culprit, sol.claims.map(cl => String(ST.report.claims[cl.id])), Object.entries(withOf()).sort()]);
     if (!ST.solved && ST.lastRep === sig) { VERDICT = T`방금 반려된 ${fm.title} 그대로다. 어딘가 고쳐서 올린다.`; renderRep(); showVerdict(); say(VERDICT); sfx('miss'); return; }
     ST.tries++;
-    const bad = ST.report.culprit === sol.culprit ? [] : [fm.short], badCl = [], wBad = !withSame();
+    const hit = ST.report.culprit === sol.culprit || (sol.same || []).includes(ST.report.culprit); // same: 범인과 같은 사람인 다른 이름 (남의 이름으로 산 사람의 본디 이름) — 그쪽을 골라도 맞다
+    const bad = hit ? [] : [fm.short], badCl = [], wBad = !withSame();
     if (wBad) bad.push(T('함께 엮인 사람'));
     sol.claims.forEach((cl, i) => {
       const n = ST.notes.find(x => String(x.id) === String(ST.report.claims[cl.id]));
@@ -3733,10 +3740,11 @@
       : sol.near || T('딱 한 군데가 어긋난다. 붙인 메모들이 함께 가리키는 사람이 지목한 사람과 같은가?');
     const fresh = wrong === 0 && !ST.solved;
     ST.lastRep = wrong ? sig : null;
-    if (wrong === 0) { ST.solved = true; VERDICT = ''; }
+    if (wrong === 0) { ST.solved = true; VERDICT = ''; ST.report.culprit = sol.culprit; }
     else if (lv() >= 5) {
       VERDICT = sol.far || T('반려. 어디가 틀렸는지는 적혀 있지 않다.');
       if (ST.tries >= 5 && wrong === 1) VERDICT = oneNear(true) + T` (어긋난 칸: ${bad.join(', ')})`; // 다섯 번째부터: 한 칸만 남았으면 그 칸을 짚는다 (숫자만 보고 열 번 넘게 끼워 맞추지 않게)
+      else if (ST.tries >= 3 && wrong === 1 && wBad) VERDICT = sol.withNear || T('범인과 증거는 들어맞는다. 누가 함께 엮였는지, 아니면 혼자 한 일인지 — 거기가 어긋난다.'); // 칸은 다 맞고 함께 엮인 사람만 어긋났으면 세 번째부터 그렇다고 — 맞는 메모를 붙들고 다시 뒤지지 않게
       else if (ST.tries >= 2) VERDICT += T` (어긋난 곳: ${wrong}군데)`; // ★5 도 두 번째 반려부터는 몇 군데가 틀렸는지만 — 한 칸씩 바꿔 봐도 아무것도 알 수 없어 손을 놓지 않게
     }
     else {
@@ -3755,9 +3763,10 @@
     // 반려되면 수첩에 무엇이 모였는지도 한 줄: 아직 못 찾은 기록이 있으면 메모를 바꿔 끼우지 말고 더 쫓아가게, 다 모였으면 메모끼리 맞대 보게
     if (wrong && C.kind !== 'tutorial' && !(lv() < 5 && wrong === 1 && wBad)) { // 함께 엮인 사람 칸만 틀렸으면 위의 말이 그 칸을 짚었다 — 메모를 맞대 보라는 말은 엇나간다
       const lack = sol.claims.map((cl, i) => ((cl.accept || []).some(f => ST.notes.some(x => fIs(x.f, f))) ? 0 : i + 1)).filter(Boolean), who = ST.keys.includes(sol.culprit);
-      const all = !lack.length && who;
+      const wLack = wBad && (sol.withNeed || []).some(w => !w.split('|').some(f => ST.notes.some(x => fIs(x.f, f)))); // 함께 엮인 사람을 가를 증언이 아직 수첩에 없다
+      const all = !lack.length && who && !wLack;
       VERDICT += '\n' + (all ? T('쓸 메모는 수첩에 다 있다. 메모끼리 맞대 본다.')
-        : lv() >= 5 ? T('수첩에 아직 모자란 기록이 있다. 더 쫓아가 본다.')
+        : lv() >= 5 || (!lack.length && who) ? T('수첩에 아직 모자란 기록이 있다. 더 쫓아가 본다.')
         : [who ? '' : T('지목할 사람이 아직 수첩에 없다.'), lack.length ? T`${lack.join('·')}번을 받칠 메모가 아직 수첩에 없다.` : ''].filter(Boolean).join(' '));
       // 빈칸을 받칠 기록이 아직 오지 않은 회신에 들었으면 그 회신을 댄다 — 범인을 잘못 짚어서인지 회신을 기다려야 하는지 가려지게 (★5 는 이름 없이)
       const waitDoc = lack.length && ST.live ? reqItems().filter(r => { const q = reqState(r.id); if (!q || q.st !== 'wait' || !r.doc) return false; const b = nudgeIndex().find(x => x.go && x.go.t === 'doc' && x.go.id === r.doc); return !!b && lack.some(i => (sol.claims[i - 1].accept || []).some(f => [...b.f].some(x => fIs(x, f)))); }) : [];

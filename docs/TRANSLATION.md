@@ -36,7 +36,7 @@ tools/i18n.js           원문 뽑기 · 번역 넣기 · 검사
 ## 번역하기
 
 ```bash
-node tools/i18n.js src c03 dist/i18n-work/c03.json      # 원문 토막 목록 (ui · finale · c00 … c15)
+node tools/i18n.js src c03 dist/i18n-work/c03.json      # 원문 토막 목록 (ui · finale · c00 … c16)
 #   → { "<지문>": "<번역>" } JSON 을 만든다 (ui 는 { "<한국어>": "<번역>" })
 node tools/i18n.js put en c03 dist/i18n-work/en/c03.1.json   # 검사를 통과한 것만 i18n/en/c03.js 에 넣는다
 node tools/i18n.js check                                 # 언어 × 부분마다 채운 수 · 빠짐 · 낡음 · 어긋남

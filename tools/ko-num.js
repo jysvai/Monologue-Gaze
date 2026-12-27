@@ -20,6 +20,7 @@ const LETTER = { A: '에이', B: '비', C: '씨', D: '디', E: '이', F: '에프
 function koNum(t) {
   return String(t)
     .replace(/(\d+)\s*cc\b/gi, (m, n) => `${sino(+n)} 씨씨`)
+    .replace(/(\d+)\.(\d+)/g, (m, a, b) => `${sino(+a)} 점 ${[...b].map(d => (d === '0' ? '영' : D[+d])).join('')}`) // 19.8 → 십구 점 팔
     .replace(/([가-힣A-Za-z])-(\d)/g, '$1 $2') // 목-3 → 목 3
     .replace(new RegExp(`(\\d+)\\s*(${NATIVE})`, 'g'), (m, n, c) => {
       const v = +n;
