@@ -438,7 +438,6 @@ MG.I18N.put("en", "ui", {
 "효과음": "Sound effects",
 "내 기록 지우기": "Erase my records",
 "문의·제보": "Contact & bug reports:",
-"itch.io에서 팔로우해 주신 고마운 분들": "With thanks to everyone who followed on itch.io:",
 "서랍 맨 밑에서 편지 한 통이 밀려 나왔다": "A letter slid out from the bottom of the drawer",
 "담당 · {0}": "On duty · {0}",
 "잔혹 표현 꺼짐": "Graphic content off",

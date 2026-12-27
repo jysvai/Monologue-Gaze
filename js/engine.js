@@ -2845,12 +2845,12 @@
 
   /* ── 근무 명부: 이 브라우저를 쓰는 수사관들. 고르기 · 새 서랍 받기 · 이름 고치기 · 지우기 */
   function rosterHtml(ask) { // ask: 들어오자마자 누가 앉았는지 묻는 때
-    const r = roster(), main = MG.cases.filter(c => c.kind !== 'tutorial' && !c.live), live = MG.cases.filter(c => c.live); // 기록실 위쪽 셈과 같게: 미제 기록 · 현행 따로
+    const r = roster(), main = MG.cases.filter(c => c.kind !== 'tutorial' && !c.live && !c.own), live = MG.cases.filter(c => c.live), own = MG.cases.filter(c => c.own); // 기록실 위쪽 셈과 같게: 미제 기록 · 현행 · 맨 끝 칸 따로
     const row = p => {
       const s = p.id === PID ? S : load(p.id), sts = Object.values(s.cases);
       const done = list => list.filter(c => s.cases[c.id] && s.cases[c.id].solved).length;
       const going = sts.some(st => st && !st.solved && ((st.notes || []).length || (st.seen || []).length));
-      const stat = `<span class="ro-stat">${T`종결 ${done(main)} / ${main.length}${live.length ? T` · 현행 ${done(live)} / ${live.length}` : ''}${going ? T(' · 수사 중') : ''}`}</span>`;
+      const stat = `<span class="ro-stat">${T`종결 ${done(main)} / ${main.length}${live.length ? T` · 현행 ${done(live)} / ${live.length}` : ''}${own.length ? T` · 맨 끝 칸 ${done(own)} / ${own.length}` : ''}${going ? T(' · 수사 중') : ''}`}</span>`;
       if (p.id === PID) return `<li class="ro-me"><form data-pname><input maxlength="12" value="${esc(p.name)}" placeholder="${esc(who(p))}" aria-label="${T`내 이름 (고칠 수 있다)`}"></form>${stat}<span class="ro-now">${T`지금 서랍`}</span></li>`;
       return `<li><button type="button" class="ro-pick" data-player="${esc(p.id)}">${esc(who(p))}</button>${stat}<button type="button" class="reset" data-drop="${esc(p.id)}">${T`명부에서 지우기`}</button></li>`;
     };
@@ -2938,10 +2938,12 @@
     if (MG.mood) MG.mood.leave();
     document.body.dataset.screen = 'cabinet'; delete document.body.dataset.age; caseBg();
     document.title = 'Monologue Gaze';
-    const main = MG.cases.filter(c => c.kind !== 'tutorial' && !c.live); // M 의 서랍: 미제 기록
+    const main = MG.cases.filter(c => c.kind !== 'tutorial' && !c.live && !c.own); // M 의 서랍: 미제 기록
+    const own = MG.cases.filter(c => c.own); // 맨 끝 칸: M 이 비워 두고 간 자리에 나중에 들어온 철. M 의 서랍 셈(편지가 나오는 때 · 메모 열셋)에 들지 않는다
     const live = MG.cases.filter(c => c.live); // 당직: 지금 강력2팀에 떨어진 사건
     const solvedMain = main.filter(c => S.cases[c.id] && S.cases[c.id].solved).length;
     const solvedLive = live.filter(c => S.cases[c.id] && S.cases[c.id].solved).length;
+    const solvedOwn = own.filter(c => S.cases[c.id] && S.cases[c.id].solved).length;
     const mList = MG.cases.filter(c => c._m && S.cases[c.id] && S.cases[c.id].m);
     // 처음 보는 종결 도장·M의 메모는 한 번만 찍히고 스며 나온다 (전부터 있던 것은 조용히)
     const doneIds = MG.cases.filter(c => S.cases[c.id] && S.cases[c.id].solved).map(c => c.id), mIds = mList.map(c => c.id);
@@ -2952,7 +2954,7 @@
     // 연습 사건만 닫고 아직 서랍을 하나도 안 열었으면, 다음에 열 폴더에 팀장이 연필로 표시해 둔다
     const touched = c => { const st = S.cases[c.id]; return st && (st.solved || (st.notes || []).length || (st.seen || []).length); };
     const tut = MG.cases.find(c => c.kind === 'tutorial');
-    const nextId = tut && S.cases[tut.id] && S.cases[tut.id].solved && !main.concat(live).some(touched) && main[0] ? main[0].id : null;
+    const nextId = tut && S.cases[tut.id] && S.cases[tut.id].solved && !main.concat(live, own).some(touched) && main[0] ? main[0].id : null;
     const folder = c => {
       const st = S.cases[c.id];
       const status = st && st.solved ? 'done' : st && ((st.notes || []).length || (st.seen || []).length) ? 'going' : 'new'; // 예전 판의 저장에 칸이 빠져 있어도 기록실은 열린다
@@ -2975,24 +2977,22 @@
     const played = MG.cases.reduce((m, c) => m + ((S.cases[c.id] && S.cases[c.id].play && S.cases[c.id].play.ms) || 0), 0); // 연습 사건이 25분이라, 닫기 전에 기록실로 나온 사람도 묻는다
     const rate = (solvedAny || played >= 600000) && !S.rateOff && !MG.portal ? `<p class="cab-rate">${T('재미있으셨다면 <a href="https://jysvai.itch.io/monologue-gaze/rate?source=game" target="_blank" rel="noopener">itch.io에서 별점</a>이나 댓글을 남겨 주세요. 별점이 쌓이면 다른 사람들도 이 기록실을 찾기 쉬워집니다.')}<button type="button" class="cab-rate-x" data-rate-off aria-label="${T('이 안내 닫기')}">×</button></p>` : '';
     const hero = MG.images['_global/hero'];
-    // itch.io 에서 팔로우해 준 사람들 (팔로우한 차례대로). 새로 생기면 뒤에 붙인다 — 기록실 맨 아래 한 줄을 통째로 쓰니 명단이 길어져도 위 줄은 그대로
     const ext = (u, t) => (MG.portal ? t : `<a href="${u}" target="_blank" rel="noopener">${t}</a>`); // 다른 사이트에 올린 판은 바깥으로 나가는 링크 없이 이름만 (freem! 은 웹사이트로 넘어가는 게임을 받지 않는다)
-    // 표시 이름과 프로필 주소가 다른 사람은 [이름, 주소]로 적는다 (Pss.TT074 의 프로필은 itch.io/profile/psstt074, 이름 그대로 넣으면 404)
     // 문의·제보 메일 (2026-11-11). 주소를 통째로 적어 두지 않는다 — 소스를 긁어 가는 스팸 봇이 줍지 않게. 다른 사이트에 올린 판은 링크 없이 글자로만
     const mail = ['yunseok1312', 'gmail.com'].join('@'), mailTo = MG.portal ? mail : `<a href="mailto:${mail}">${mail}</a>`;
-    const thanks = ['hyperfixuals','chloemoarbes', 'Natalios_n', 'Angelina2662', 'fanttom87', ['Pss.TT074', 'psstt074'], ['Mavkaaaa', 'mavkaaaa']].map(n => [].concat(n)).map(([n, id = n]) => `<a href="https://itch.io/profile/${id}" target="_blank" rel="noopener">${n}</a>`).join('&nbsp;· '); // 가운뎃점은 앞 이름에 붙여 줄 끝에 홀로 남지 않게
     // 종결·현행·M의 메모 셈은 연습 사건 다음 사건을 연 뒤부터: 처음 온 사람에게 「종결 0 / 12」는 뜻 모를 숫자다 (연습 사건은 셈에 들지 않는다)
     app.innerHTML = `<div class="cabinet">
       ${hero ? `<div class="cab-hero" aria-hidden="true"><img src="${esc(hero)}" alt="" decoding="async" fetchpriority="high"></div>` : ''}
       <header class="cab-top"><p class="cab-kicker">${T`서울서부경찰서 강력2팀 · 미제사건 기록실`}</p><h1 class="cab-title">Monologue Gaze</h1><p class="cab-sub">${T`시간은 흐르지만, 새겨진 기록은 거짓말을 하지 않는다.`}</p>
-        <p class="cab-ctl">${whoBtn(showRoster)}${tsBtn()}${soundBtn()}${MG.cases.some(c => c.graphic) ? mildBtn() : ''}${langSel()}</p>${MG.cases.some(c => c.kind !== 'tutorial' && S.cases[c.id]) ? `<p class="cab-stat">${T`종결 <b>${solvedMain}</b> / ${main.length}${live.length ? T` · 현행 사건 <b>${solvedLive}</b> / ${live.length}` : ''} · M의 메모 <b>${mList.length}</b> / ${MG.cases.filter(c => c._m).length}`}</p>` : ''}${rate}</header>
+        <p class="cab-ctl">${whoBtn(showRoster)}${tsBtn()}${soundBtn()}${MG.cases.some(c => c.graphic) ? mildBtn() : ''}${langSel()}</p>${MG.cases.some(c => c.kind !== 'tutorial' && S.cases[c.id]) ? `<p class="cab-stat">${T`종결 <b>${solvedMain}</b> / ${main.length}${live.length ? T` · 현행 사건 <b>${solvedLive}</b> / ${live.length}` : ''}${own.length ? T` · 맨 끝 칸 <b>${solvedOwn}</b> / ${own.length}` : ''} · M의 메모 <b>${mList.length}</b> / ${MG.cases.filter(c => c._m).length}`}</p>` : ''}${rate}</header>
       ${showRoster ? rosterHtml(showRoster === 'ask') : ''}
       ${intro}
-      <section class="drawer" aria-label="${T`사건 파일`}">${MG.cases.filter(c => !c.live).map(folder).join('')}</section>
+      <section class="drawer" aria-label="${T`사건 파일`}">${MG.cases.filter(c => !c.live && !c.own).map(folder).join('')}</section>
+      ${own.length ? `<section class="own" aria-label="${T`맨 끝 칸`}"><h2 class="own-h">${T`맨 끝 칸 · 새로 들어온 기록`}</h2><p class="own-sub">${T`선배가 비워 두고 간 칸에 나중에 꽂힌 철이다. 여백에 M의 메모가 없다. 먼저 읽은 사람 없이 첫 장부터 넘긴다.`}</p><div class="drawer">${own.map(folder).join('')}</div></section>` : ''}
       ${live.length ? `<section class="duty" aria-label="${T`현행 사건`}"><h2 class="duty-h">${T`당직 · 현행 사건`}</h2><p class="duty-sub">${T`몇 해 전 실제로 돌았던 현행 사건을 그날 그 시각부터 다시 돌리는 당직 훈련이다. 지원으로 붙은 형사 자리에 앉는다. 문서를 읽고 묻고 조회할 때마다 수사 시계가 돈다.`}</p><div class="drawer">${live.map(folder).join('')}</div></section>` : ''}
       ${mList.length ? `<section class="mbox"><h2>${T`M의 메모`}</h2><p class="mbox-sub">${T`기록 여백과 화면에 붙은 포스트잇에 남아 있던, 선배의 글씨.`}</p><ul>${mList.map(c => `<li${newM.includes(c.id) ? ' class="fresh"' : ''}><span class="mbox-case">CASE ${pad(c.no)}</span> ${esc(plain(c._m))}</li>`).join('')}</ul></section>` : ''}
       ${letter}
-      <footer class="cab-foot">${unsaved ? T('<p class="unsaved" role="note">이 브라우저가 기록 저장을 막고 있다 — 창을 닫으면 수사가 사라진다.</p>') : ''}<p>${T`모든 사건은 실제 미제 사건의 모티프만 빌려 새로 지은 이야기입니다. 등장하는 인물·장소·기관·사이트는 모두 허구이며, 실제 인물이나 피해자와 관계가 없습니다.`}</p><p class="credit">${(MG.audio || {}).no11 ? '' :`${T`목소리`} ${ext('https://elevenlabs.io', 'elevenlabs.io')} · `}${T`효과음`} ${ext('https://freesound.org', 'Freesound')}·${ext('https://kenney.nl', 'Kenney')} (CC0)</p><button type="button" class="reset" data-wipe>${roster().list.length > 1 ? T('내 기록 지우기') : T('모든 기록 지우기')}</button><p class="contact">${T`문의·제보`} ${mailTo}</p>${MG.portal ? '' : `<p class="credit thanks">${T`itch.io에서 팔로우해 주신 고마운 분들`} ${thanks}</p>`}</footer>
+      <footer class="cab-foot">${unsaved ? T('<p class="unsaved" role="note">이 브라우저가 기록 저장을 막고 있다 — 창을 닫으면 수사가 사라진다.</p>') : ''}<p>${T`모든 사건은 실제 미제 사건의 모티프만 빌려 새로 지은 이야기입니다. 등장하는 인물·장소·기관·사이트는 모두 허구이며, 실제 인물이나 피해자와 관계가 없습니다.`}</p><p class="credit">${(MG.audio || {}).no11 ? '' :`${T`목소리`} ${ext('https://elevenlabs.io', 'elevenlabs.io')} · `}${T`효과음`} ${ext('https://freesound.org', 'Freesound')}·${ext('https://kenney.nl', 'Kenney')} (CC0)</p><button type="button" class="reset" data-wipe>${roster().list.length > 1 ? T('내 기록 지우기') : T('모든 기록 지우기')}</button><p class="contact">${T`문의·제보`} ${mailTo}</p></footer>
     </div>`;
     // 막 종결한 사건이면 그 폴더까지 내려가 도장을 찍는다
     const fresh = $('.f-stamp.fresh');

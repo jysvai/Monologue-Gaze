@@ -446,8 +446,9 @@ function check(c) {
   });
   if (!Array.isArray(sol.epilogue) || !sol.epilogue.length) err('solution.epilogue 가 비어 있음');
   factRefs.forEach(([f, w]) => { if (!factWhere[f]) err(`${w}: !${f} 사실이 없음`); });
-  if (mWhere.length === 0 && c.kind !== 'tutorial' && !c.live) warn('M 의 메모({m:...}) 블록이 없음');
+  if (mWhere.length === 0 && c.kind !== 'tutorial' && !c.live && !c.own) warn('M 의 메모({m:...}) 블록이 없음');
   if (mWhere.length && c.live) warn('live 사건에는 M 의 메모를 두지 않는다 (M 은 이미 떠났다)');
+  if (mWhere.length && c.own) warn('own 사건(맨 끝 칸)에는 M 의 메모를 두지 않는다 (메모는 열셋으로 끝난다)');
   if (mWhere.length > 1) warn(`M 의 메모가 ${mWhere.length}개 — 사건당 1개`);
 
   // leak heuristics

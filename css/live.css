@@ -106,6 +106,11 @@
 .duty-h::before{content:"";display:inline-block;width:10px;height:10px;margin:0 10px 4px 0;border-radius:50%;background:#e5483b;box-shadow:0 0 0 3px rgba(229,72,59,.25);animation:lv-blink 2s ease-in-out infinite}
 .duty-sub{margin:4px 0 16px;font-size:13px;color:#a99a7e}
 .duty .drawer{margin-top:10px}
+/* 맨 끝 칸: M 이 비워 두고 간 자리. 현행 사건 칸과 같은 짜임, 붉은 불만 없다 */
+.own{margin-top:44px}
+.own-h{margin:0;font:400 30px/1.1 var(--f-hand);color:#efe4c9}
+.own-sub{margin:4px 0 16px;font-size:13px;color:#a99a7e}
+.own .drawer{margin-top:10px}
 @media (prefers-reduced-motion:reduce){ .duty-h::before{animation:none} }
 
 /* ───────── 현행 사건을 여는 장면: 옛 사진 대신 당직실 모니터 빛, 지령 시각 ───────── */
