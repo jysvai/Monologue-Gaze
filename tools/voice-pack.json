@@ -1488,5 +1488,95 @@
     3.32
    ]
   }
+ },
+ "audio/voice/c16/lead.mp3": {
+  "sig": "f4ec2b6a5f8908703072b4419c345594",
+  "clips": {
+   "v/c16/p_lapin/k_finger": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    0.29,
+    3.56
+   ],
+   "v/c16/p_lapin/k_finger.1": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    4.08,
+    3.08
+   ],
+   "v/c16/p_lapin/k_finger.2": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    7.39,
+    3.88
+   ],
+   "v/c16/p_lapin/k_larch": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    11.5,
+    8.44
+   ],
+   "v/c16/p_lapin/k_larch.1": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    20.17,
+    12.04
+   ],
+   "v/c16/p_lapin/k_larch.3": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    32.44,
+    6.44
+   ],
+   "v/c16/p_lapin/k_larch.4": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    39.11,
+    4.28
+   ],
+   "v/c16/p_lapin/k_night": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    43.62,
+    10.84
+   ],
+   "v/c16/p_lapin/k_night.1": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    54.69,
+    8.28
+   ],
+   "v/c16/p_lapin/k_night.2": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    63.2,
+    9
+   ],
+   "v/c16/p_lapin/k_night.3": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    72.43,
+    3
+   ],
+   "v/c16/p_lapin/k_night.4": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    75.66,
+    4.44
+   ],
+   "v/c16/p_lapin/k_vera": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    80.33,
+    7.24
+   ],
+   "v/c16/p_lapin/k_vera.1": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    87.8,
+    5.96
+   ],
+   "v/c16/p_lapin/k_vera.2": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    93.99,
+    7
+   ],
+   "v/c16/p_lapin/k_vera.3": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    101.22,
+    3.48
+   ],
+   "v/c16/p_lapin/k_vera.4": [
+    "audio/voice/c16/lead.mp3?v=216e4094",
+    104.93,
+    3.24
+   ]
+  }
  }
 }

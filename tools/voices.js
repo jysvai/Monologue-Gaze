@@ -32,6 +32,8 @@ const SHAKY = new Set(['v/c01/p_croft/k_fund', 'v/c01/p_croft/k_dill', 'v/c01/p_
   'v/c09/p_courier/k_pcbang', 'v/c09/p_sora/k_parcel', 'v/c09/p_tak/k_styro', 'v/c10/p_bang/k_audit', 'v/c10/p_bang/k_foglamp', 'v/c10/p_bang/k_origin', 'v/c11/p_gil/k_ilsubook',
   'v/c11/p_gil/k_inn', 'v/c11/p_woo/k_pocha', 'v/c13/p_jihan/k_pill', 'v/c13/p_oh/k_stakeout', 'v/c13/p_woojin/k_alley', 'v/c13/p_woojin/k_coinnaru', 'v/c14/p_seok/k_morning.2',
   'v/c14/p_taeo/k_ad', 'v/c14/p_taeo/k_coin', 'v/c15/p_junhyuk/k_tonight.2', 'v/c15/p_junhyuk/k_tracker.2', 'v/c15/p_minjae/k_nubi']);
+// 말투 지시 없이 안정도를 올렸을 때 더 매끄러웠던 줄
+const CALM = { 'v/c16/p_lapin/k_finger.2': 0.8 };
 const modelOf = j => j.model || MODEL;
 const rate = j => /turbo|flash/.test(modelOf(j)) ? 0.5 : 1; // 글자당 크레딧 (말투 지시도 글자로 센다)
 const said_ = j => j.tag && !/multilingual_v2/.test(modelOf(j)) ? `${j.tag} ${j.text}` : j.text; // v2 는 말투 지시를 소리 내어 읽는다
@@ -162,7 +164,7 @@ function jobs() {
       });
     }
   }
-  list.forEach(j => { if (PIN[j.key]) j.model = PIN[j.key]; if (SHAKY.has(j.key) && j.stab < STEADY) j.stab = STEADY; });
+  list.forEach(j => { if (PIN[j.key]) j.model = PIN[j.key]; if (SHAKY.has(j.key) && j.stab < STEADY) j.stab = STEADY; if (CALM[j.key]) { j.stab = CALM[j.key]; j.tag = ''; } });
   return { list, tone };
 }
 
@@ -221,15 +223,16 @@ async function main() {
   if (!only) {
     let left = (await el.quota()).left;
     console.log(`남은 크레딧 ${left}`);
+    const costOf = j => (j.kind === 'tts' ? Math.ceil(said_(j).length * rate(j)) : j.secs * 10), rest = j => todo.slice(todo.indexOf(j) + 1).reduce((n, x) => n + costOf(x), 0);
     for (const j of todo) {
-      const cost = j.kind === 'tts' ? Math.ceil(said_(j).length * rate(j)) : j.secs * 10;
+      const cost = costOf(j);
       if (left - cost < RESERVE) { console.log('크레딧이 모자라 멈춤:', j.key); break; }
       try {
         if (j.kind === 'sfx') { await el.sfx(path.join(root, j.file), j.text, j.secs); left -= cost; }
         else { // 녹음 → 다듬기 → 내려앉음 검사. 걸리면 크레딧이 되는 만큼 두 번까지 다시 받아 가장 덜 내려앉은 것을 둔다
           const out = path.join(root, j.file), takes = [];
           for (let n = 0; n < 3; n++) {
-            if (n && left - cost < RESERVE) break;
+            if (n && left - cost < RESERVE + (redo.size ? rest(j) : 0)) break; // 다시 받느라 뒤에 남은 줄 몫까지 쓰지 않게
             const tmp = out.replace(/\.mp3$/, `.take${n}.mp3`);
             await el.tts(j.voice, tmp, said_(j), modelOf(j), j.speed, j.stab);
             post(tmp, j.vname === 'river'); left -= cost;

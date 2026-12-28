@@ -757,6 +757,91 @@ window.MG.audio = {
    100.37,
    3.16
   ],
+  "v/c16/p_lapin/k_finger": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   0.29,
+   3.56
+  ],
+  "v/c16/p_lapin/k_finger.1": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   4.08,
+   3.08
+  ],
+  "v/c16/p_lapin/k_finger.2": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   7.39,
+   3.88
+  ],
+  "v/c16/p_lapin/k_larch": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   11.5,
+   8.44
+  ],
+  "v/c16/p_lapin/k_larch.1": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   20.17,
+   12.04
+  ],
+  "v/c16/p_lapin/k_larch.3": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   32.44,
+   6.44
+  ],
+  "v/c16/p_lapin/k_larch.4": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   39.11,
+   4.28
+  ],
+  "v/c16/p_lapin/k_night": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   43.62,
+   10.84
+  ],
+  "v/c16/p_lapin/k_night.1": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   54.69,
+   8.28
+  ],
+  "v/c16/p_lapin/k_night.2": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   63.2,
+   9
+  ],
+  "v/c16/p_lapin/k_night.3": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   72.43,
+   3
+  ],
+  "v/c16/p_lapin/k_night.4": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   75.66,
+   4.44
+  ],
+  "v/c16/p_lapin/k_vera": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   80.33,
+   7.24
+  ],
+  "v/c16/p_lapin/k_vera.1": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   87.8,
+   5.96
+  ],
+  "v/c16/p_lapin/k_vera.2": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   93.99,
+   7
+  ],
+  "v/c16/p_lapin/k_vera.3": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   101.22,
+   3.48
+  ],
+  "v/c16/p_lapin/k_vera.4": [
+   "audio/voice/c16/lead.mp3?v=216e4094",
+   104.93,
+   3.24
+  ],
   "v/c00/p_manager/_intro": [
    "audio/voice/c00/sub.mp3?v=3425a06e",
    0.29,
@@ -1469,7 +1554,16 @@ window.MG.audio = {
   "c15/p_landlord": 102,
   "c15/p_woobin": 138,
   "c15/p_minjae": 112,
-  "c15/p_jisu": 205
+  "c15/p_jisu": 205,
+  "c16/p_lapin": 92,
+  "c16/p_dyomin": 128,
+  "c16/p_tamara": 205,
+  "c16/p_gurov": 90,
+  "c16/p_nester": 105,
+  "c16/p_tasman": 95,
+  "c16/p_fomina": 200,
+  "c16/p_aunt": 188,
+  "c16/p_travkin": 108
  },
  "say": {
   "hero/press1": "이걸 보시죠. 그래도 같은 말씀입니까?",

@@ -81,12 +81,14 @@ def pauses(x, H=160, W=400):
 def check(f, need=-7.0):
     x = pcm(f)
     dur = len(x) / SR
+    loud = np.nonzero(np.abs(x) > 0.008)[0]  # 끝에 붙은 무음은 빼고, 말이 끝나는 곳에서 0.5초를 뺀다 (「…말입니다.」의 내려가는 끝을 잡지 않게)
+    end = loud[-1] / SR if len(loud) else dur
     a, b = semis(yin(x)), semis(ceps(x))
     quiet = pauses(x)
     n = min(len(a), len(b))
     found = []
     for i in range(30, n - 30, 5):
-        if (i + 30) * 0.01 > dur - 0.5:
+        if (i + 30) * 0.01 > end - 0.5:
             break
         # 문장 끝(내려앉은 뒤 0.15초 넘게 쉼)은 자연스러운 억양이라 뺀다 — 말을 이어 가는 도중에 내려앉는 것만
         after = quiet[i + 20:i + 60]

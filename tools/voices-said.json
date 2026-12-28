@@ -1034,5 +1034,89 @@
   "t": "오늘 미리내동엔 안 갔다고 하셨습니다.",
   "v": "river eleven_v4_turbo 1 0.5 [calm]",
   "p": 1
+ },
+ "v/c16/p_lapin/k_finger": {
+  "t": "제 손이요? 보시지요. 늙은 손입니다.",
+  "v": "brian eleven_v4_turbo 0.9 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_finger.1": {
+  "t": "왼손 새끼손가락이 온전하시군요.",
+  "v": "river eleven_v4_turbo 1 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_finger.2": {
+  "t": "온전하면 안 됩니까? …이상한 것을 물으십니다.",
+  "v": "brian eleven_v4_turbo 0.9 0.8"
+ },
+ "v/c16/p_lapin/k_larch": {
+  "t": "저를 원망하지 않는다는 말이지요. 죽어 가면서도 그 말을 남긴 겁니다. 그 글자를 생각하면 지금도…",
+  "v": "brian eleven_v4_turbo 0.9 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_larch.1": {
+  "t": "콘스탄틴 라핀은 1938년 제재소에서 왼손 새끼손가락 끝마디를 잃었습니다. 징집 검사표에 그렇게 적혀 있어요. 소장님 손은 열 손가락이 다 온전하고요.",
+  "v": "river eleven_v4_turbo 1 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_larch.3": {
+  "t": "그 글자는 소장님을 감싼 말이 아닙니다. 당신은 라핀이 아니라는 말입니다.",
+  "v": "river eleven_v4_turbo 1 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_larch.4": {
+  "t": "…구름이 걷히는군요. 이런 밤에는 많이 내려갑니다.",
+  "v": "brian eleven_v4_turbo 0.9 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_night": {
+  "t": "밤새 관측소에 있었습니다. 책을 읽다가 1시에 나가 기온을 재고 잤지요. 맑고 바람도 약한 밤이었습니다. 눈보라는 그 뒤에 왔습니다.",
+  "v": "brian eleven_v4_turbo 0.9 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_night.1": {
+  "t": "눈보라는 밤 11시를 조금 넘겨 닥쳤습니다. 1시에 온도계 앞에 서 있었던 사람이 그걸 모를 수는 없습니다.",
+  "v": "river eleven_v4_turbo 1 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_night.2": {
+  "t": "…깜빡 졸았습니다. 못 나갔어요. 앞뒤 값을 보고 적어 넣었습니다. 관측원으로서 부끄러운 일이라 말씀을 못 드렸습니다.",
+  "v": "brian eleven_v4_turbo 0.9 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_night.3": {
+  "t": "그럼 그 시각에 어디 계셨습니까?",
+  "v": "river eleven_v4_turbo 1 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_night.4": {
+  "t": "제 방에 있었지요. 어디 있었겠습니까, 그 날씨에.",
+  "v": "brian eleven_v4_turbo 0.9 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_vera": {
+  "t": "제일 나중에 찾은 아가씨지요. 이름은 신문에서 보고 알았습니다. 따로 말을 나눈 적은 없고요.",
+  "v": "brian eleven_v4_turbo 0.9 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_vera.1": {
+  "t": "작년 가을부터 세 번, 콜초바가 부친 등기 편지에 소장님이 서명하셨습니다.",
+  "v": "river eleven_v4_turbo 1 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_vera.2": {
+  "t": "…신문에 제 이야기가 난 뒤로 모르는 사람 편지가 더러 왔습니다. 뜯지도 않고 난로에 넣었지요.",
+  "v": "brian eleven_v4_turbo 0.9 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_vera.3": {
+  "t": "콜초바는 태어날 때 라피나였습니다.",
+  "v": "river eleven_v4_turbo 1 0.5 [calm]",
+  "p": 1
+ },
+ "v/c16/p_lapin/k_vera.4": {
+  "t": "…라핀은 흔한 성입니다, 수사관 동무.",
+  "v": "brian eleven_v4_turbo 0.9 0.5 [calm]",
+  "p": 1
  }
 }
